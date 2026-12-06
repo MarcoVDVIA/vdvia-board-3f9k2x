@@ -74,16 +74,82 @@
   .hero-green .hero-label,.hero-green .hero-value,.hero-green .hero-why{color:var(--gd)}
   .hero-amber .hero-label,.hero-amber .hero-value,.hero-amber .hero-why{color:var(--ad)}
   .hero-red .hero-label,.hero-red .hero-value,.hero-red .hero-why{color:var(--rd)}
+  .unav{position:sticky;top:0;z-index:99;background:var(--card);border-bottom:1px solid var(--line);margin:-26px -20px 18px;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+  .unav b{margin-right:8px;font-weight:800}
+  .unav a{text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:8px}
+  .unav a.on{background:var(--soft)}
+
+  .ckp{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;gap:12px;margin:16px 0 4px;align-items:start}
+  .ckp>*{min-width:0}
+  .ck-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 8px}
+  .ck-h b{font-size:14px}
+  .ck-h span{font-size:11px;color:var(--mut)}
+  .ck-rail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .ck-rk{--ckc:var(--b);display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-left:4px solid var(--ckc);border-radius:10px;padding:8px 10px 9px;cursor:pointer}
+  .ck-rk+.ck-rk{margin-top:6px}
+  .ck-rk:hover{background:var(--soft)}
+  .ck-rk.on{background:var(--soft);border-color:var(--line);border-left-color:var(--ckc)}
+  .ck-rk:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .ck-rk.ck-r{--ckc:var(--r)} .ck-rk.ck-b{--ckc:var(--b)} .ck-rk.ck-a{--ckc:var(--a)} .ck-rk.ck-g{--ckc:var(--g)}
+  .ck-rn{display:block;font-size:13.5px;font-weight:800;line-height:1.35}
+  .ck-rm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+  .ck-rc{display:block;font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+  .ck-rc b{color:var(--ink);font-weight:700}
+  .ck-rc b.late{color:var(--rd)}
+  .ck-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .ck-dot.r{background:var(--r)} .ck-dot.b{background:var(--b)} .ck-dot.a{background:var(--a)} .ck-dot.g{background:var(--g)}
+  .ck-pn{display:none}
+  .ck-pn.ck-on{display:block}
+  .ck-mid,.ck-rt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .ck-mh{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ck-mh .nm{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .ck-sub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.5}
+  .ck-tr{border-top:1px solid var(--line);padding:11px 0 3px;margin-top:11px}
+  .ck-tl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ck-tn{font-size:13.5px;font-weight:800;min-width:42px}
+  .ck-bar{flex:1;min-width:70px;max-width:220px;height:7px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}
+  .ck-bar i{display:block;height:100%;border-radius:4px;background:var(--b)}
+  .ck-bar.full i{background:var(--g)}
+  .ck-pg{font-size:11.5px;color:var(--mut);font-weight:700}
+  .ck-tv{font-size:12.5px;font-weight:600;margin-left:auto}
+  .ck-tv small{font-weight:500;color:var(--mut)}
+  .ck-tw{font-size:13px;line-height:1.5;margin-top:5px}
+  .ck-tw b{font-weight:700}
+  .ck-tm{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center;font-size:11.5px;color:var(--mut)}
+  .ck-tm .late{color:var(--rd);font-weight:700}
+  .ck-gh{font-size:12.5px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ck-gl{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ck-gl+.ck-gh{margin-top:14px}
+  .ck-it{padding:8px 11px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5}
+  .ck-it:last-child{border-bottom:0}
+  .ck-it.od{background:var(--rb)}
+  .ck-it b{font-weight:700}
+  .ck-it .ck-tm{margin-top:3px}
+  .ck-em{padding:8px 11px;font-size:12px;color:var(--mut)}
+  @media(max-width:1099px){.ckp{grid-template-columns:200px minmax(0,1fr) 250px}}
+  /* 좁은 화면: 레일을 맨 위 가로 띠로 올리고 가운데·오른쪽을 두 칸으로. 더 좁으면 전부 한 줄로 쌓는다. */
+  @media(max-width:899px){.ckp{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.ckp>div:first-child{grid-column:1/-1}.ck-rail{display:grid;grid-template-columns:repeat(var(--ck-n,4),minmax(0,1fr));gap:6px}.ck-rk+.ck-rk{margin-top:0}.ck-tv{margin-left:0;flex-basis:100%}}
+  @media(max-width:640px){.ckp{grid-template-columns:minmax(0,1fr)}.ck-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   /* CEO 홈 — 모바일 우선(2026-08-08 L1→CEO홈 개편). 폭 480px 기준 한 컬럼·큰 터치 타깃. */
   .ceo{display:flex;flex-direction:column;gap:14px;margin-top:14px}
   .ceo-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .ceo-block .lbl{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.03em;margin-bottom:9px;text-transform:uppercase}
   .ceo-more{font-size:12px;color:var(--mut);padding:8px 4px 0}
-  .trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
-  .trow:last-of-type{border-bottom:0}
-  .trow-nm{font-weight:700;font-size:13.5px;flex:none}
-  .trow-vd{font-size:12px;color:var(--mut);flex-basis:100%;line-height:1.45}
-  .moneyline{display:flex;justify-content:space-between;padding:7px 2px;font-size:13px;border-top:1px dashed var(--line);margin-top:6px}
+  .lk-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+  .lk-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:0}
+  .lk-card .k{font-size:11px;color:var(--mut);font-weight:700}
+  .lk-card .v{font-size:22px;font-weight:800;margin-top:3px;line-height:1.2}
+  .lk-card .v small{font-size:12px;font-weight:600;color:var(--mut)}
+  .lk-card .v.late{color:var(--rd)}
+  .lk-card .v.ms{font-size:15px}
+  .lk-ns{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .lk-ns .num{font-size:26px;font-weight:800}
+  .lk-ns .u{font-size:12px;color:var(--mut)}
+  .lk-vd{font-size:13px;line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .lk-dq{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lk-ft{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
+  @media(max-width:640px){.lk-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
   details.drill{margin-top:8px}
   details.drill>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--b);list-style:none;padding:11px 4px;min-height:40px;display:flex;align-items:center}
   details.drill>summary::-webkit-details-marker{display:none}
@@ -97,104 +163,54 @@
   details.page[open]>summary::before{content:"▾ 접기 — ";}
   @media(max-width:480px){
     body{padding:16px 14px 32px;max-width:480px}
+    .unav{margin:-16px -14px 16px;padding:9px 14px}
     h1{font-size:19px}
     .grid.g2,.grid.g3,.own{grid-template-columns:1fr}
     .ceo-block{padding:14px 15px}
+    .lk-top{grid-template-columns:repeat(2,minmax(0,1fr))}
     a.full{display:inline-block;padding:7px 0;min-height:30px}
   }
 
 </style>
 </head>
 <body>
+<!--UNAV--><div class="unav">
+<b>VDVIA</b>
+<a class="on" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/">🧭 전략 L1</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/product/">🧪 제품개발</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/">🛫 해외영업</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/tradeshows.html">📅 박람회</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/">🏢 경영지원</a>
+<a href="https://lemonderma-perf-admin.pages.dev/">🟢 제품성장 ↗</a>
+</div>
   <h1>VDVIA CEO 홈 <span class="ch b_">L1</span></h1>
-  <div class="sub">2026-11-30 빌드 · 3층 구조: Slack 브리핑 → CEO 홈(이 화면) → 팀 대시보드 드릴다운</div>
+  <div class="sub">2026-12-07 빌드 · 3층 구조: Slack 브리핑 → CEO 홈(이 화면) → 팀 대시보드 드릴다운</div>
+
+  <div class="lk-top">
+    <div class="lk-card"><div class="k">결정 대기</div><div class="v">8<small> 건</small></div></div>
+    <div class="lk-card"><div class="k">기한 지남</div><div class="v late">3<small> 건</small></div></div>
+    <div class="lk-card"><div class="k">깜깜 지표</div><div class="v">5<small> 개</small></div></div>
+    <div class="lk-card"><div class="k">다음 마일스톤</div><div class="v ms">예정 없음</div></div>
+  </div>
+  <div class="ckp" id="cockpit"><div><div class="ck-h"><b>팀 4곳</b><span>누르면 바뀝니다</span></div><div class="ck-rail" style="--ck-n:4"><button type="button" class="ck-rk ck-a" data-ck="30-growth" aria-pressed="false"><span class="ck-rn">제품성장 · 30</span><span class="ck-rm"><span class="ch a_">⚠ 주의</span><span class="ch b_">자율 · 관측</span></span><span class="ck-rc"><b>결정 0 · 막힘 0</b> · 2026-07-02 <span class="ch r_">158일 지난 자료</span></span></button><button type="button" class="ck-rk ck-r on" data-ck="20-product" aria-pressed="true"><span class="ck-rn">제품개발 · 20</span><span class="ck-rm"><span class="ch r_">🔴 어긋남</span><span class="ch g_">직접 관리</span></span><span class="ck-rc"><b>결정 7 · 막힘 5</b> · 2026-12-06</span></button><button type="button" class="ck-rk ck-g" data-ck="40-sales" aria-pressed="false"><span class="ck-rn">해외영업 · 40</span><span class="ck-rm"><span class="ch g_">🟢 정상</span><span class="ch g_">직접 관리</span></span><span class="ck-rc"><b>결정 1 · 막힘 4</b> · 2026-11-20 <span class="ch r_">17일 지난 자료</span></span></button><button type="button" class="ck-rk ck-a" data-ck="50-operations" aria-pressed="false"><span class="ck-rn">경영지원 · 50</span><span class="ck-rm"><span class="ch a_">⚠ 주의</span><span class="ch g_">직접 관리</span></span><span class="ck-rc"><b>결정 0 · 막힘 0</b> · 2026-12-06</span></button></div></div><div><div class="ck-h"><b>북극성 · 선행지표</b><span>현재 · 목표 · 측정</span></div><div class="ck-pn ck-mid" data-ck-pn="30-growth"><div class="ck-mh"><span class="nm">제품성장 · 30</span><span class="ch a_">⚠ 주의</span><span class="ch b_">자율 · 관측</span></div><div class="lk-ns"><span class="num">$779</span><span class="u">주간 유료 순매출 · USD/주</span><span class="ch a_">추정</span></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">ROAS / MER</span><span class="ck-bar"><i style="width:35%"></i></span><span class="ck-pg">35%</span><span class="ck-tv">0.88 <small>· 목표 2.54 ▼</small> <span class="ch g_">측정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">CVR + 리뷰</span><span class="ck-tv">2.73% · 54개 <small>· 목표 없음 ▲</small> <span class="ch g_">측정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">시딩→유료 귀속률</span><span class="ck-tv">값 없음 <small>· 목표 없음</small> <span class="ch r_">깜깜</span></span></div></div><div class="lk-vd">판정: 실행 온타임·결과 미달. <b>Amazon 3개월 연속 성장 = 유일한 반복가능성 신호</b> — 원인 규명·재현이 Q3 최우선.</div><div class="lk-ft"><a class="full" href="https://lemonderma-perf-admin.pages.dev/">팀 리포트 →</a><span>관측(수기) · 2026-07-02 <span class="ch r_">158일 지난 자료</span></span></div></div><div class="ck-pn ck-mid ck-on" data-ck-pn="20-product"><div class="ck-mh"><span class="nm">제품개발 · 20</span><span class="ch r_">🔴 어긋남</span><span class="ch g_">직접 관리</span></div><div class="lk-ns"><span class="u">북극성 없음 — 트랙 진행은 팀 관리판에서 봅니다</span></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">트랙 기한 지남(건, 0=건강)</span><span class="ck-tv">2 <small>· 목표 0 →</small> <span class="ch a_">추정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">업체 미정 트랙(개, ↓=건강)</span><span class="ck-tv">10 <small>· 목표 0 →</small> <span class="ch a_">추정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">P1 결정 적체(건, ↓=건강)</span><span class="ck-tv">7 <small>· 목표 0 →</small> <span class="ch g_">측정</span></span></div></div><div class="lk-vd">판정: 임상(저자극)·인증은 확보. <b>신규 3종 업체 미정·기한 지난 P1 결정</b>이 쌓이면 3월 출시가 어긋남.</div><div class="lk-ft"><a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/product/">팀 대시보드 →</a><span>team-card · 2026-12-06</span></div></div><div class="ck-pn ck-mid" data-ck-pn="40-sales"><div class="ck-mh"><span class="nm">해외영업 · 40</span><span class="ch g_">🟢 정상</span><span class="ch g_">직접 관리</span></div><div class="lk-ns"><span class="num">$0</span><span class="u">B2B 파이프라인 $ + 체결 PO · USD</span><span class="ch r_">깜깜</span></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">주간 신규 컨택 (아웃바운드)</span><span class="ck-bar full"><i style="width:100%"></i></span><span class="ck-pg">724%</span><span class="ck-tv">181 <small>· 목표 25 ▲</small> <span class="ch g_">측정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">활성 파이프라인 (컨택 개시 누적)</span><span class="ck-bar full"><i style="width:100%"></i></span><span class="ck-pg">108%</span><span class="ck-tv">324 <small>· 목표 300 ▲</small> <span class="ch g_">측정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">활성 거래선 리오더 트래킹</span><span class="ck-bar"><i style="width:25%"></i></span><span class="ck-pg">25%</span><span class="ck-tv">1 <small>· 목표 4 →</small> <span class="ch a_">추정</span></span></div></div><div class="lk-vd">판정: 아웃바운드 엔진 가동 3일차 — 누적 발송 <b>66건</b>(목표 25 초과)·오늘 첫 회신 2건. 남은 것 = 회신 트리아지 + PO 금액 1건 기입 — 회신이 3일 이상 무응답으로 방치되면 어긋남.</div><div class="lk-ft"><a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/">팀 대시보드 →</a><span>team-card · 2026-11-20 <span class="ch r_">17일 지난 자료</span></span></div></div><div class="ck-pn ck-mid" data-ck-pn="50-operations"><div class="ck-mh"><span class="nm">경영지원 · 50</span><span class="ch a_">⚠ 주의</span><span class="ch g_">직접 관리</span></div><div class="lk-ns"><span class="u">지표 숫자는 싣지 않습니다 — 이름과 측정 상태만 봅니다</span></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">정부지원 확보</span><span class="ck-tv"><span class="ch g_">측정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">수출서류 SLA</span><span class="ck-tv"><span class="ch a_">추정</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">재고 총량</span><span class="ck-tv"><span class="ch r_">깜깜</span></span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">B2B 입금대기</span><span class="ck-tv"><span class="ch r_">깜깜</span></span></div></div><div class="lk-ft"><a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/">운영 보고서 →</a><span>team-card · 2026-12-06</span></div></div></div><div><div class="ck-h"><b>이 팀에 걸린 일</b><span>결정 · 막힘</span></div><div class="ck-pn ck-rt" data-ck-pn="30-growth"><div class="ck-gh">결정 대기 · 0건</div><div class="ck-gl"><div class="ck-em">걸린 결정 없음</div></div><div class="ck-gh">막힘 · 0건</div><div class="ck-gl"><div class="ck-em">막힘 없음</div></div></div><div class="ck-pn ck-rt ck-on" data-ck-pn="20-product"><div class="ck-gh">결정 대기 · 7건</div><div class="ck-gl"><div class="ck-it od"><div class="lk-dq" title="신규 3종 라인(젤투폼·버블퍼스트세럼·마스크) 원료 플랫폼 후속 — ①레몬 EV 논문 발췌 ②변리사 자문(&quot;Lemoncell Exo:PDRN&quot; 결합상표+Lemoncell 단독 병행, VDVIA 단독 명의·Limoncello 유사 호칭·INCI 적용지역·Zishel 독점 조항 — 네이밍 확정 8/28) ③버블세럼 신규 제조사 RFP ④임상 견적에 TEWL 세안·도포 타이밍 비교 추가 ⑤3종 컨셉 게이트 11문">신규 3종 라인(젤투폼·버블퍼스트세럼·마스크) 원료 플랫폼 후속 — ①레몬 EV 논문 발췌 ②변리사 자문(&quot;Lemoncell Exo:PDRN&quot; 결합상표+Lemoncell 단독 병행, VDVIA 단독 명의·Limoncello 유사 호칭·INCI 적용지역·Zishel 독점 조항 — 네이밍 확정 8/28) ③버블세럼 신규 제조사 RFP ④임상 견적에 TEWL 세안·도포 타이밍 비교 추가 ⑤3종 컨셉 게이트 11문</div><div class="ck-tm"><span class="late">기한 지남 (9/5)</span></div></div><div class="ck-it"><div class="lk-dq" title="단상자 엑소좀 워딩 제거 적용(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 PCPC INCI 등재증(Monograph ID·등재일·적용지역) 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;Exo: 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)">단상자 엑소좀 워딩 제거 적용(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 PCPC INCI 등재증(Monograph ID·등재일·적용지역) 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;Exo: 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)</div></div><div class="ck-it od"><div class="lk-dq" title="임상 3종 트랙 견적·발주 — ①PIT(1차자극) ②민감성 사용적합성 ③독일 더마테스트 Excellent">임상 3종 트랙 견적·발주 — ①PIT(1차자극) ②민감성 사용적합성 ③독일 더마테스트 Excellent</div><div class="ck-tm"><span class="late">기한 지남 (8/12)</span></div></div><div class="ck-it od"><div class="lk-dq" title="민감성 피부 테스트 대상 SKU 선별 — 전 SKU 일괄 vs 크림·마스크 한정">민감성 피부 테스트 대상 SKU 선별 — 전 SKU 일괄 vs 크림·마스크 한정</div><div class="ck-tm"><span class="late">기한 지남 (8/12)</span></div></div><div class="ck-it"><div class="lk-dq" title="버블마스크: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)">버블마스크: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</div></div><div class="ck-it"><div class="lk-dq" title="부스터샷 크림: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)">부스터샷 크림: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</div></div><div class="ck-it"><div class="lk-dq" title="마스크팩: 제조사 확정 — 업체 미정">마스크팩: 제조사 확정 — 업체 미정</div></div></div><div class="ck-gh">막힘 · 5건</div><div class="ck-gl"><div class="ck-it"><b>버블마스크: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</b><div class="ck-tm">필요: Marco 결정</div></div><div class="ck-it"><b>부스터샷 크림: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</b><div class="ck-tm">필요: Marco 결정</div></div><div class="ck-it"><b>마스크팩: 제조사 확정 — 업체 미정</b><div class="ck-tm">필요: Marco 결정</div></div><div class="ck-it"><b>세럼 · 원료: 서류 수령(성적서·MSDS·조성표·전성분명) — 기한 9/30 67일 경과(상대 차례)</b><div class="ck-tm">필요: 수이케이 회신</div></div><div class="ck-it"><b>크림 · 원료: 서류 수령(성적서·MSDS·조성표·전성분명) — 기한 9/30 67일 경과(상대 차례)</b><div class="ck-tm">필요: 수이케이 회신</div></div></div></div><div class="ck-pn ck-rt" data-ck-pn="40-sales"><div class="ck-gh">결정 대기 · 1건</div><div class="ck-gl"><div class="ck-it"><div class="lk-dq" title="🇸🇦 사우디 B2B 개시(8/5) — Tier1 실사 완료(Whites·Nahdi·Al-Dawaa). 다음: Nahdi 벤더포털 등록 요건 리서치(Claude) → 포털 계정 등록(Marco 직접) · Whites 바이어 담당 실사">🇸🇦 사우디 B2B 개시(8/5) — Tier1 실사 완료(Whites·Nahdi·Al-Dawaa). 다음: Nahdi 벤더포털 등록 요건 리서치(Claude) → 포털 계정 등록(Marco 직접) · Whites 바이어 담당 실사</div></div></div><div class="ck-gh">막힘 · 4건</div><div class="ck-gl"><div class="ck-it"><b>Emh 몽골 세럼 1,000개 — 포워더가 Nongchat 픽업 접촉(8/5) → Marco 출고 승인 + PI VD-MG1-CLM-260805 발행(금액 가림, EXW 태국, T/T 8월말). 400개 미수금(금액 가림)은 8/5 입금 완료 확인. 물류비 태국→몽골 70% VDVIA 부담(8/3). 남은 것: 포워더 서류요건 확인 → CI/PL 발행</b><div class="ck-tm">필요: CI/PL 발행</div></div><div class="ck-it"><b>Tier4 FOC 방식(세럼 FOC7% vs 크림 FOC10%) — 선택지 제시됨, Maral 측 결정 대기(8/3 Marco)</b><div class="ck-tm">필요: Maral 회신</div></div><div class="ck-it"><b>Emh Tier 4 세럼전용 독점계약 확정(7/23 미팅) — 계약서 초안 작성해 송부 필요</b><div class="ck-tm">필요: 계약서 작성</div></div><div class="ck-it"><b>🇸🇦 사우디 B2B 개시(8/5) — Tier1 실사 완료(Whites·Nahdi·Al-Dawaa). 다음: Nahdi 벤더포털 등록 요건 리서치(Claude) → 포털 계정 등록(Marco 직접) · Whites 바이어 담당 실사</b><div class="ck-tm">필요: 등록 요건 리서치 후 Marco 포털 등록</div></div></div></div><div class="ck-pn ck-rt" data-ck-pn="50-operations"><div class="ck-gh">결정 대기 · 0건</div><div class="ck-gl"><div class="ck-em">걸린 결정 없음</div></div><div class="ck-gh">막힘 · 0건</div><div class="ck-gl"><div class="ck-em">막힘 없음</div></div></div></div></div><script>
+document.querySelectorAll('.ckp').forEach(function(c){
+  c.addEventListener('click',function(e){
+    var b=e.target.closest('.ck-rk');
+    if(!b||!c.contains(b))return;
+    var k=b.getAttribute('data-ck');
+    c.querySelectorAll('.ck-rk').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    c.querySelectorAll('.ck-pn').forEach(function(p){p.classList.toggle('ck-on',p.getAttribute('data-ck-pn')===k);});
+  });
+});
+</script>
 
   <div class="ceo">
     <div class="ceo-block">
       <div class="lbl">🎯 오늘의 결정</div>
       <div class="dq">
-        <div class="row"><span class="tag a_">20 결정</span><span>신규 3종 라인(젤투폼·버블퍼스트세럼·마스크) 원료 플랫폼 후속 — ①레몬 EV 논문 발췌 ②변리사 자문(&quot;Lemoncell Exo:PDRN&quot; 결합상표+Lemoncell 단독 병행, VDVIA 단독 명의·Limoncello 유사 호칭·INCI 적용지역·Zishel 독점 조항 — 네이밍 확정 8/28) ③버블세럼 신규 제조사 RFP ④임상 견적에 TEWL 세안·도포 타이밍 비교 추가 ⑤3종 컨셉 게이트 11문 <span style="color:var(--mut)">— 기한 지남 (9/5)</span></span></div><div class="row"><span class="tag r_">20 입력</span><span>**단상자 엑소좀 워딩 제거 적용**(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 **PCPC INCI 등재증(Monograph ID·등재일·적용지역)** 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;`Exo:` 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)</span></div><div class="row"><span class="tag r_">20 결정</span><span>임상 3종 트랙 견적·발주 — ①PIT(1차자극) ②민감성 사용적합성 ③독일 더마테스트 Excellent <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div><div class="row"><span class="tag a_">20 결정</span><span>민감성 피부 테스트 대상 SKU 선별 — 전 SKU 일괄 vs 크림·마스크 한정 <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div><div class="row"><span class="tag a_">20 결정</span><span>용기 업체 선정 — 부스터 15ml 노즐튜브·버블마스크 150ml 펌프·랩핑마스크 20g, 사출 4~6주 = 12월 말 출고의 결정 변수 (브랜드 직접 컨택, 그린코스 연계 업체 추천 수령)</span></div>
+        <div class="row"><span class="tag a_">20 결정</span><span>신규 3종 라인(젤투폼·버블퍼스트세럼·마스크) 원료 플랫폼 후속 — ①레몬 EV 논문 발췌 ②변리사 자문(&quot;Lemoncell Exo:PDRN&quot; 결합상표+Lemoncell 단독 병행, VDVIA 단독 명의·Limoncello 유사 호칭·INCI 적용지역·Zishel 독점 조항 — 네이밍 확정 8/28) ③버블세럼 신규 제조사 RFP ④임상 견적에 TEWL 세안·도포 타이밍 비교 추가 ⑤3종 컨셉 게이트 11문 <span style="color:var(--mut)">— 기한 지남 (9/5)</span></span></div><div class="row"><span class="tag r_">20 입력</span><span>단상자 엑소좀 워딩 제거 적용(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 PCPC INCI 등재증(Monograph ID·등재일·적용지역) 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;Exo: 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)</span></div><div class="row"><span class="tag r_">20 결정</span><span>임상 3종 트랙 견적·발주 — ①PIT(1차자극) ②민감성 사용적합성 ③독일 더마테스트 Excellent <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div><div class="row"><span class="tag a_">20 결정</span><span>민감성 피부 테스트 대상 SKU 선별 — 전 SKU 일괄 vs 크림·마스크 한정 <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div><div class="row"><span class="tag a_">20 결정</span><span>버블마스크: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</span></div>
       </div>
-      <div class="ceo-more">외 1건 — 전체는 아래 접기 참고</div>
-    </div>
-    <div class="ceo-block">
-      <div class="lbl">팀 신호등</div>
-      <a class="trow" href="https://lemonderma-perf-admin.pages.dev/"><span class="trow-nm">제품성장 · 30</span><span class="ch a_">⚠ 주의</span><span class="trow-vd">실행 온타임·결과 미달. <b>Amazon 3개월 연속 성장 = 유일한 반복가능성 신호</b> — 원인 규명·재현이 Q3 최우선.</span></a><a class="trow" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/product/"><span class="trow-nm">제품개발 · 20</span><span class="ch a_">⚠ 주의</span><span class="trow-vd">기술·인증 강함. <b>P1 적체·임상 정체</b>가 지속되면 어긋남.</span></a><a class="trow" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/"><span class="trow-nm">해외영업 · 40</span><span class="ch g_">🟢 정상</span><span class="trow-vd">아웃바운드 엔진 가동 3일차 — 누적 발송 <b>66건</b>(목표 25 초과)·오늘 첫 회신 2건. 남은 것 = 회신 트리아지 + PO 금액 1건 기입 — 회신이 3일 이상 무응답으로 방치되면 어긋남.</span></a><a class="trow" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/"><span class="trow-nm">경영지원 · 50</span><span class="ch a_">⚠ 주의</span><span class="trow-vd">7/10 마감 사수 + 재고 회전일수 감소가 관건. <b>서류(CIPL/PI)가 영업 병목되면 어긋남.</b></span></a>
-      <details class="drill">
-        <summary>팀별 상세 관측 보기</summary>
-        <div class="dcontent">
-          <div class="grid g2">
-
-    <div class="team">
-      <div class="hd"><span class="nm">제품성장 · 30 <span class="ch b_" style="font-weight:600">자율 · 관측</span></span><span class="ch a_">⚠ 주의</span></div>
-      <div class="bd">
-        <div class="ns"><span class="num">$779</span><span class="u">주간 유료 순매출 · USD/주</span><span class="ch a_">추정</span></div>
-        <div class="mini">
-          <div class="ln"><span>ROAS / MER</span><span>0.88 / 목표 2.65 ▼ <span class="ch g_">측정</span></span></div>
-          <div class="ln"><span>CVR + 리뷰</span><span>2.73% · 54개 ▲ <span class="ch g_">측정</span></span></div>
-          <div class="ln"><span>시딩→유료 귀속률</span><span>— <span class="ch r_">깜깜</span></span></div>
-        </div>
-        <div class="verdict">판정: 실행 온타임·결과 미달. <b>Amazon 3개월 연속 성장 = 유일한 반복가능성 신호</b> — 원인 규명·재현이 Q3 최우선.</div>
-        <a class="full" href="https://lemonderma-perf-admin.pages.dev/">팀 리포트 →</a>
-        <span style="font-size:10px;color:var(--mut);float:right">관측(수기) · 2026-07-02 <span class="ch r_">스테일 151일</span></span>
-      </div>
-    </div>
-
-    <div class="team">
-      <div class="hd"><span class="nm">제품개발 · 20 <span class="ch g_" style="font-weight:600">직접 관리</span></span><span class="ch a_">⚠ 주의</span></div>
-      <div class="bd">
-        <div class="ns"><span class="num">57%</span><span class="u">클레임 자산 readiness % · %</span><span class="ch g_">측정</span></div>
-        <div class="mini">
-          <div class="ln"><span>축① 무기가 있는가 — 외부 임상 완료(건)</span><span>1 / 목표 2 ▲ <span class="ch a_">추정</span></span></div>
-          <div class="ln"><span>축② 무기가 진짜인가 — 라이브 클레임·처방 불일치(건, 0=건강)</span><span>1 / 목표 0 ▲ <span class="ch a_">추정</span></span></div>
-          <div class="ln"><span>축③ 무기가 제때 오는가 — P1 결정 적체(건, ↓=건강)</span><span>4 / 목표 0 → <span class="ch a_">추정</span></span></div>
-        </div>
-        <div class="verdict">판정: 기술·인증 강함. <b>P1 적체·임상 정체</b>가 지속되면 어긋남.</div>
-        <a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/product/">팀 대시보드 →</a>
-        <span style="font-size:10px;color:var(--mut);float:right">team-card · 2026-10-17 <span class="ch r_">스테일 44일</span></span>
-      </div>
-    </div>
-
-    <div class="team">
-      <div class="hd"><span class="nm">해외영업 · 40 <span class="ch g_" style="font-weight:600">직접 관리</span></span><span class="ch g_">🟢 정상</span></div>
-      <div class="bd">
-        <div class="ns"><span class="num">$0</span><span class="u">B2B 파이프라인 $ + 체결 PO · USD</span><span class="ch r_">깜깜</span></div>
-        <div class="mini">
-          <div class="ln"><span>주간 신규 컨택 (아웃바운드)</span><span>181 / 목표 25 ▲ <span class="ch g_">측정</span></span></div>
-          <div class="ln"><span>활성 파이프라인 (컨택 개시 누적)</span><span>324 / 목표 300 ▲ <span class="ch g_">측정</span></span></div>
-          <div class="ln"><span>활성 거래선 리오더 트래킹</span><span>1 / 목표 4 → <span class="ch a_">추정</span></span></div>
-        </div>
-        <div class="verdict">판정: 아웃바운드 엔진 가동 3일차 — 누적 발송 <b>66건</b>(목표 25 초과)·오늘 첫 회신 2건. 남은 것 = 회신 트리아지 + PO 금액 1건 기입 — 회신이 3일 이상 무응답으로 방치되면 어긋남.</div>
-        <a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/">팀 대시보드 →</a>
-        <span style="font-size:10px;color:var(--mut);float:right">team-card · 2026-11-20 <span class="ch r_">스테일 10일</span></span>
-      </div>
-    </div>
-
-    <div class="team">
-      <div class="hd"><span class="nm">경영지원 · 50 <span class="ch g_" style="font-weight:600">직접 관리</span></span><span class="ch a_">⚠ 주의</span></div>
-      <div class="bd">
-        <div class="ns"><span class="num">₩70M</span><span class="u">정부지원 확보액 (3축 중 1 — 서류SLA·재고는 leading 참조) · KRW</span><span class="ch a_">추정</span></div>
-        <div class="mini">
-          <div class="ln"><span>정부지원 확보(건)</span><span>2 / 목표 3 ▲ <span class="ch g_">측정</span></span></div>
-          <div class="ln"><span>수출서류 SLA(일)</span><span>— / 목표 2 <span class="ch a_">추정</span></span></div>
-          <div class="ln"><span>재고 총량(개)</span><span>3,604 → <span class="ch a_">추정</span></span></div>
-          <div class="ln"><span>B2B 입금대기($)</span><span>— <span class="ch r_">깜깜</span></span></div>
-        </div>
-        <div class="verdict">판정: 7/10 마감 사수 + 재고 회전일수 감소가 관건. <b>서류(CIPL/PI)가 영업 병목되면 어긋남.</b></div>
-        <a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/">운영 보고서 →</a>
-        <span style="font-size:10px;color:var(--mut);float:right">team-card · 2026-10-13 <span class="ch r_">스테일 48일</span></span>
-      </div>
-    </div>
-          </div>
-        </div>
-      </details>
-    </div>
-    <div class="ceo-block">
-      <div class="lbl">돈 흐름 — 사업비</div>
-      <div class="big">₩1.1M</div>
-      <div class="why">ads_us ₩1.0M · logistics ₩0.2M · ads_uae ₩0.0M · production ₩0.0M · clinical ₩0.0M · other ₩0.0M</div>
-      <div class="moneyline"><span>B2B 입금대기</span><span><b>—</b></span></div>
-      <a class="full" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/">경영지원 대시보드 →</a>
+      <div class="ceo-more">외 3건 — 전체는 아래 접기 참고</div>
     </div>
     <div class="ceo-block">
       <div class="lbl">다음 마일스톤</div>
@@ -223,7 +239,7 @@
         </div>
         <div class="card">
           <div class="lbl">결정큐 — 대기·처리 속도</div>
-          <div class="big">6<small> 건 대기 · 3건 기한 지남</small></div>
+          <div class="big">8<small> 건 대기 · 3건 기한 지남</small></div>
           <div class="why">전략 안건 + 팀 블로커 자동 합류(보고계약 ④). <b>안 밀리면 맞는 방향.</b></div>
         </div>
       </div>
@@ -238,12 +254,12 @@
     <div class="card">
       <div class="lbl">전환</div>
       <div class="sig"><span class="dot" style="background:var(--r)"></span>적신호</div>
-      <div class="why">6월 회사 매출 ~$2,050 = 플랜 목표의 21% · MER 1.0(본전 2.65 미달) · 유일한 불씨 = <b>Amazon 3개월 연속 ~4배 성장</b></div>
+      <div class="why">6월 회사 매출 ~$2,050 = 플랜 목표의 21% · MER 1.0(본전 2.54 미달) · 유일한 불씨 = <b>Amazon 3개월 연속 ~4배 성장</b></div>
     </div>
     <div class="card">
       <div class="lbl">방향</div>
       <div class="sig"><span class="dot" style="background:var(--a)"></span>주의</div>
-      <div class="why">Y1 3억 확정(8/3)·결정큐 청산·Q3 OKR v3 가동 — 남은 것 = Q3 증명(9월 월간 MER≥2.65) · 다크 지표 축소 중(Shopify는 측정 포기로 재분류)</div>
+      <div class="why">Y1 3억 확정(8/3)·결정큐 청산·Q3 OKR v3 가동 — 남은 것 = Q3 증명(9월 월간 MER≥2.54) · 다크 지표 축소 중(Shopify는 측정 포기로 재분류)</div>
     </div>
       </div>
 
@@ -263,10 +279,12 @@
       <h2>지금 결정할 것 — 전체 결정큐 (전략 안건 + 팀 블로커 자동 합류)</h2>
       <div class="card dq">
         <div class="row"><span class="tag a_">20 결정</span><span>신규 3종 라인(젤투폼·버블퍼스트세럼·마스크) 원료 플랫폼 후속 — ①레몬 EV 논문 발췌 ②변리사 자문(&quot;Lemoncell Exo:PDRN&quot; 결합상표+Lemoncell 단독 병행, VDVIA 단독 명의·Limoncello 유사 호칭·INCI 적용지역·Zishel 독점 조항 — 네이밍 확정 8/28) ③버블세럼 신규 제조사 RFP ④임상 견적에 TEWL 세안·도포 타이밍 비교 추가 ⑤3종 컨셉 게이트 11문 <span style="color:var(--mut)">— 기한 지남 (9/5)</span></span></div>
-    <div class="row"><span class="tag r_">20 입력</span><span>**단상자 엑소좀 워딩 제거 적용**(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 **PCPC INCI 등재증(Monograph ID·등재일·적용지역)** 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;`Exo:` 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)</span></div>
+    <div class="row"><span class="tag r_">20 입력</span><span>단상자 엑소좀 워딩 제거 적용(2026-10-18 결정) — ①포장 문안 가이드(남김/뺌)로 그린코스 신규 3종 단상자·명진씨앤피 재발주분 문안 수정 ②Zishel에 레몬 베지클 PCPC INCI 등재증(Monograph ID·등재일·적용지역) 요청 — 미등재면 전성분 재작성 ③변리사 자문에 &quot;Exo: 토큰 성분 암시 판단(대만·중국)&quot; 추가 ④30_growth에 마케팅 층 엑소좀 어휘 2층 구조(시장별) 전달 — 판정일 2026-11-15 (단상자 인쇄 전)</span></div>
     <div class="row"><span class="tag r_">20 결정</span><span>임상 3종 트랙 견적·발주 — ①PIT(1차자극) ②민감성 사용적합성 ③독일 더마테스트 Excellent <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div>
     <div class="row"><span class="tag a_">20 결정</span><span>민감성 피부 테스트 대상 SKU 선별 — 전 SKU 일괄 vs 크림·마스크 한정 <span style="color:var(--mut)">— 기한 지남 (8/12)</span></span></div>
-    <div class="row"><span class="tag a_">20 결정</span><span>용기 업체 선정 — 부스터 15ml 노즐튜브·버블마스크 150ml 펌프·랩핑마스크 20g, 사출 4~6주 = 12월 말 출고의 결정 변수 (브랜드 직접 컨택, 그린코스 연계 업체 추천 수령)</span></div>
+    <div class="row"><span class="tag a_">20 결정</span><span>버블마스크: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</span></div>
+    <div class="row"><span class="tag a_">20 결정</span><span>부스터샷 크림: 제조사 확정 — 업체 미정(그린코스에 의뢰 중)</span></div>
+    <div class="row"><span class="tag a_">20 결정</span><span>마스크팩: 제조사 확정 — 업체 미정</span></div>
     <div class="row"><span class="tag a_">40 입력</span><span>🇸🇦 사우디 B2B 개시(8/5) — Tier1 실사 완료(Whites·Nahdi·Al-Dawaa). 다음: Nahdi 벤더포털 등록 요건 리서치(Claude) → 포털 계정 등록(Marco 직접) · Whites 바이어 담당 실사</span></div>
       </div>
 
@@ -274,7 +292,7 @@
   </details>
 
   <div class="foot">
-    체계: 팀 대시보드(수집) → 이 화면(취합·판단) → 결정큐(환류) · 매일 08:00 자동 빌드·발행·팀별 Slack 발송.
+    체계: 팀 대시보드(수집) → 이 화면(취합·판단) → 결정큐(환류) · 매주 월요일 08:00 자동 빌드·발행·팀별 Slack 발송.
     측정배지 <span class="ch g_">측정</span> <span class="ch a_">추정</span> <span class="ch r_">깜깜</span> — 🔴 감소 = 전략기획 북극성.
     갱신 = <b>memory/l1_state.json</b>(전략 수기 정본) + 각 팀 <b>team-card.json</b>(기계판독) → build_strategy_l1.py.
     정본: <a class="full" href="../okr-kpi/팀별-관리뼈대.md">팀별-관리뼈대</a> · <a class="full" href="팀-대시보드-보고계약.md">보고계약</a> · <a class="full" href="2026-07-사업진단-1p.md">7/05 사업진단</a>
