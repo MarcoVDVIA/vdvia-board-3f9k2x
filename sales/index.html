@@ -1,18 +1,278 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>VDVIA 해외영업 대시보드 · 정비 중</title>
-<style>
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f7f9;color:#1f2933}
-  main{max-width:520px;margin:18vh auto 0;padding:32px 24px;background:#fff;border:1px solid #e3e6ea;border-radius:12px}
-  h1{font-size:20px;margin:0 0 12px}
-  p{font-size:15px;line-height:1.6;margin:0 0 10px;color:#52606d}
-  a{color:#1a56db}
-  @media (prefers-color-scheme: dark){body{background:#14171a;color:#e6e9ec}main{background:#1c2024;border-color:#2c3238}p{color:#a5adb5}a{color:#7aa7ff}}
-</style></head>
-<body><main>
-<h1>해외영업 대시보드는 정비 중입니다</h1>
-<p>화면을 총판 관리판으로 바꾸는 작업을 하고 있습니다. 준비가 끝나면 이 주소에 다시 올라옵니다.</p>
-<p><a href="/vdvia-board-3f9k2x/">전략 대시보드로 돌아가기</a></p>
-</main></body></html>
+<meta name="robots" content="noindex,nofollow">
+<title>VDVIA 해외영업 · 총판 관리판</title>
+<style>  :root{
+    color-scheme:light;
+    --bg:#ffffff; --card:#ffffff; --ink:#000000; --mut:rgba(0,0,0,.65); --line:rgba(0,0,0,.10); --soft:#f6f6ee;
+    --g:#1a7f37; --gb:#e6f2e1; --gd:#025200;
+    --a:#ba7517; --ab:#faeeda; --ad:#854f0b;
+    --r:#e23b3b; --rb:#fdecec; --rd:#c62828;
+    --b:#111111; --bb:#f1f7b8; --bd:#000000;
+    --box:#ddea65; --hl:rgba(221,247,70,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+  body{background:linear-gradient(180deg,#fefcd0 0,#fff 520px) no-repeat,#fff;color:var(--ink);font-family:Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.02em;line-height:1.55;min-height:100vh}
+  /* 어드민 틀 — 위 앱바 + 왼쪽 메뉴(components.team_nav). 팀 화면이 body 여백을 따로 줘도 이 줄이 이긴다. */
+  html body{max-width:none;margin:0;padding:70px 24px 56px 232px}
+  .vbar{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08)}
+  .vbrand{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .vword{font-family:"adobe-caslon-pro",Georgia,serif;font-weight:600;font-size:21px;letter-spacing:0;line-height:1}
+  .vsub{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+  .vsw{display:inline-flex;background:rgba(0,0,0,.05);border-radius:10px;padding:3px;gap:2px}
+  .vsw a,.vsw .cur{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--mut);padding:5px 11px;border-radius:7px;text-decoration:none;white-space:nowrap}
+  .vsw a:hover{color:#000;background:rgba(255,255,255,.6)}
+  .vsw .cur{background:#fff;color:#000;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .vside{position:fixed;top:52px;left:0;bottom:0;width:208px;z-index:90;padding:18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid rgba(0,0,0,.08);overflow-y:auto}
+  .vside a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;transition:background .12s,color .12s}
+  .vside a:hover{background:rgba(0,0,0,.04);color:#000}
+  .vside a.on{background:#fff;color:#000;font-weight:700;box-shadow:0 0 0 1px var(--box),inset 3px 0 0 #000}
+  .vside a svg{width:17px;height:17px;flex:none}
+  .vside a[data-sub]{margin:0 0 2px 19px;padding:5px 8px 5px 13px;font-size:12px;border-left:1px solid rgba(0,0,0,.14);border-radius:0 6px 6px 0}
+  .vside a[data-sub].on{background:var(--hl);box-shadow:inset 2px 0 0 #000}
+  .vgh{padding:4px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+  @media(max-width:900px){
+    html body{padding:108px 14px 40px}
+    .vbar{padding:0 14px}
+    .vside{right:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:6px 10px;border-right:0;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.94);overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+    .vside a{padding:6px 10px;flex:none}
+    .vside a svg,.vgh{display:none}
+    .vside a[data-sub]{margin:0;border-left:0;padding:6px 10px;border-radius:8px;font-size:13px}
+  }
+  h1{font-size:21px;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:12.5px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:24px 0 10px}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:3px}
+  .grid{display:grid;gap:12px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px}
+  .lbl{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+  .ch{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;vertical-align:middle}
+  .g_{background:var(--gb);color:var(--gd)} .a_{background:var(--ab);color:var(--ad)} .r_{background:var(--rb);color:var(--rd)} .b_{background:var(--bb);color:var(--bd)}
+  .big{font-size:25px;font-weight:700;letter-spacing:-.01em}
+  .big small{font-size:12px;color:var(--mut);font-weight:500}
+  .own{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .own .card{border-top:3px solid var(--bd);border-radius:0 0 14px 14px}
+  .sig{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin-top:5px}
+  .why{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.5}
+  .track{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .step{flex:1;min-width:118px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .step.now{background:var(--bb);border-color:transparent}
+  .step .k{font-size:10.5px;color:var(--mut)} .step.now .k{color:var(--bd)}
+  .step .v{font-size:13.5px;font-weight:700} .step.now .v{color:var(--bd)}
+  .step.stretch{background:var(--soft);border-color:transparent}
+  .gapbar{margin-top:12px;background:var(--soft);border-radius:8px;height:10px;overflow:hidden;position:relative}
+  .gapbar>i{display:block;height:100%;background:var(--b);border-radius:8px}
+  .dq .row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .dq .row:last-child{border-bottom:0}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;flex:none;margin-top:1px}
+  .team{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .team .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .team .hd .nm{font-size:13.5px;font-weight:700}
+  .team .bd{padding:12px 15px 14px}
+  .ns{display:flex;align-items:baseline;gap:7px}
+  .ns .num{font-size:23px;font-weight:700}
+  .ns .u{font-size:11.5px;color:var(--mut)}
+  .mini{font-size:12.3px;margin-top:9px}
+  .mini .ln{display:flex;justify-content:space-between;gap:8px;padding:3.5px 0;border-top:1px dashed var(--line)}
+  .mini .ln:first-of-type{border-top:0}
+  .mini .ln>span:first-child{color:var(--mut)}
+  .verdict{font-size:11.5px;margin-top:9px;padding:6px 10px;border-radius:8px;background:var(--soft)}
+  a.full{font-size:11.5px;color:var(--b);text-decoration:none;font-weight:600}
+  a.full:hover{text-decoration:underline}
+  .ms{display:flex;gap:10px;flex-wrap:wrap}
+  .ms .m{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12.5px}
+  .ms .m b{display:block;font-size:13px}
+  .foot{font-size:11px;color:var(--mut);margin-top:24px;border-top:1px solid var(--line);padding-top:12px;line-height:1.7}
+
+  /* hero banner — 공유 키트 신규 컴포넌트 (2026-07-24). 판정을 최상단에 강제. */
+  .hero{border-radius:16px;padding:20px 22px;margin:14px 0 20px;border:1px solid var(--line)}
+  .hero.hero-green{background:var(--gb);border-color:transparent}
+  .hero.hero-amber{background:var(--ab);border-color:transparent}
+  .hero.hero-red{background:var(--rb);border-color:transparent}
+  .hero-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+  .hero-value{font-size:32px;font-weight:800;margin-top:4px}
+  .hero-threshold{font-size:15px;font-weight:600;opacity:.7;margin-left:8px}
+  .hero-why{font-size:13px;margin-top:8px;opacity:.85;line-height:1.5}
+  .hero-green .hero-label,.hero-green .hero-value,.hero-green .hero-why{color:var(--gd)}
+  .hero-amber .hero-label,.hero-amber .hero-value,.hero-amber .hero-why{color:var(--ad)}
+  .hero-red .hero-label,.hero-red .hero-value,.hero-red .hero-why{color:var(--rd)}
+  .ckp{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;gap:12px;margin:16px 0 4px;align-items:start}
+  .ckp>*{min-width:0}
+  .ck-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 8px}
+  .ck-h b{font-size:14px}
+  .ck-h span{font-size:11px;color:var(--mut)}
+  .ck-rail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .ck-rk{--ckc:var(--b);display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-left:4px solid var(--ckc);border-radius:10px;padding:8px 10px 9px;cursor:pointer}
+  .ck-rk+.ck-rk{margin-top:6px}
+  .ck-rk:hover{background:var(--soft)}
+  .ck-rk.on{background:var(--soft);border-color:var(--line);border-left-color:var(--ckc)}
+  .ck-rk:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .ck-rk.ck-r{--ckc:var(--r)} .ck-rk.ck-b{--ckc:var(--b)} .ck-rk.ck-a{--ckc:var(--a)} .ck-rk.ck-g{--ckc:var(--g)}
+  .ck-rn{display:block;font-size:13.5px;font-weight:800;line-height:1.35}
+  .ck-rm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+  .ck-rc{display:block;font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+  .ck-rc b{color:var(--ink);font-weight:700}
+  .ck-rc b.late{color:var(--rd)}
+  .ck-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .ck-dot.r{background:var(--r)} .ck-dot.b{background:var(--b)} .ck-dot.a{background:var(--a)} .ck-dot.g{background:var(--g)}
+  .ck-pn{display:none}
+  .ck-pn.ck-on{display:block}
+  .ck-mid,.ck-rt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .ck-mh{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ck-mh .nm{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .ck-sub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.5}
+  .ck-tr{border-top:1px solid var(--line);padding:11px 0 3px;margin-top:11px}
+  .ck-tl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ck-tn{font-size:13.5px;font-weight:800;min-width:42px}
+  .ck-bar{flex:1;min-width:70px;max-width:220px;height:7px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}
+  .ck-bar i{display:block;height:100%;border-radius:4px;background:var(--b)}
+  .ck-bar.full i{background:var(--g)}
+  .ck-pg{font-size:11.5px;color:var(--mut);font-weight:700}
+  .ck-tv{font-size:12.5px;font-weight:600;margin-left:auto}
+  .ck-tv small{font-weight:500;color:var(--mut)}
+  .ck-tw{font-size:13px;line-height:1.5;margin-top:5px}
+  .ck-tw b{font-weight:700}
+  .ck-tm{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center;font-size:11.5px;color:var(--mut)}
+  .ck-tm .late{color:var(--rd);font-weight:700}
+  .ck-gh{font-size:12.5px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ck-gl{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ck-gl+.ck-gh{margin-top:14px}
+  .ck-it{padding:8px 11px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5}
+  .ck-it:last-child{border-bottom:0}
+  .ck-it.od{background:var(--rb)}
+  .ck-it b{font-weight:700}
+  .ck-it .ck-tm{margin-top:3px}
+  .ck-em{padding:8px 11px;font-size:12px;color:var(--mut)}
+  @media(max-width:1099px){.ckp{grid-template-columns:200px minmax(0,1fr) 250px}}
+  /* 좁은 화면: 레일을 맨 위 가로 띠로 올리고 가운데·오른쪽을 두 칸으로. 더 좁으면 전부 한 줄로 쌓는다. */
+  @media(max-width:899px){.ckp{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.ckp>div:first-child{grid-column:1/-1}.ck-rail{display:grid;grid-template-columns:repeat(var(--ck-n,4),minmax(0,1fr));gap:6px}.ck-rk+.ck-rk{margin-top:0}.ck-tv{margin-left:0;flex-basis:100%}}
+  @media(max-width:640px){.ckp{grid-template-columns:minmax(0,1fr)}.ck-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  body{max-width:1180px;padding-top:18px}
+  .unav{position:sticky;top:0;z-index:99;background:var(--card);border-bottom:1px solid var(--line);margin:-18px -20px 18px;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+  .unav b{margin-right:8px;font-weight:800}
+  .unav a{text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:8px}
+  .unav a.on{background:var(--soft)}
+  h1{font-size:22px}
+  h2{margin:34px 0 12px;display:flex;align-items:center;gap:8px}
+  h2 .cnt{font-size:11px;font-weight:700;background:var(--soft);color:var(--mut);padding:2px 9px;border-radius:20px;letter-spacing:0;text-transform:none}
+  .lead{font-size:13px;color:var(--mut);margin:-4px 0 12px;line-height:1.55}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .stat{flex:1;min-width:132px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .stat .k{font-size:11.5px;color:var(--mut);font-weight:600}
+  .stat .v{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .stat .v small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:0}
+  .stat.bad{background:var(--rb);border-color:transparent} .stat.bad .k,.stat.bad .v,.stat.bad .v small{color:var(--rd)}
+  .stat.warn{background:var(--ab);border-color:transparent} .stat.warn .k,.stat.warn .v,.stat.warn .v small{color:var(--ad)}
+  .stat.good{background:var(--gb);border-color:transparent} .stat.good .k,.stat.good .v,.stat.good .v small{color:var(--gd)}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .item{display:flex;gap:11px;align-items:flex-start;padding:12px 15px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item .no{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .item.od .no{background:var(--rb);color:var(--rd)}
+  .item .main{flex:1;min-width:0}
+  .item .who{font-size:13px;font-weight:700}
+  .item .what{font-size:13.5px;line-height:1.5;margin-top:1px}
+  .item .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+  .item .due{font-size:11.5px;color:var(--mut)}
+  .item .due.late{color:var(--rd);font-weight:700}
+  .item .due.none{color:var(--ad);font-weight:600}
+  .box{border-radius:14px;padding:12px 15px;margin-top:12px;font-size:13px;line-height:1.55}
+  .box.miss{background:var(--rb);color:var(--rd)}
+  .box.miss b{display:block;margin-bottom:4px}
+  .box.miss li{margin-left:18px}
+  .box.wait{background:var(--soft);color:var(--mut)}
+  details.fold{margin-top:12px}
+  details.fold>summary{cursor:pointer;font-size:12.5px;color:var(--mut);font-weight:600;padding:6px 2px;list-style:none}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::before{content:"▸ ";display:inline-block;width:1.1em}
+  details.fold[open]>summary::before{content:"▾ "}
+  .ns3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:2px}
+  .ns3 .card .big{font-size:26px}
+  .sk-st{font-size:11.5px;color:var(--mut)}
+  .sk-mut{color:var(--mut);font-weight:500}
+  .sk-dots{display:inline-flex;gap:4px;align-items:center}
+  .tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto}
+  table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}
+  td,th{word-break:keep-all}
+  th{text-align:left;padding:10px 13px;color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.03em;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.nm{font-weight:700}
+  td.num{white-space:nowrap}
+  .sc{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+  .sc i{display:block;width:46px;height:6px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+  .sc i b{position:absolute;left:0;top:0;bottom:0;background:var(--b);border-radius:4px}
+  .low{color:var(--ad);font-size:12px}
+  .mls{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:2px;vertical-align:middle;max-width:100%}
+  .mlt{font-size:10.5px;color:var(--mut)}
+  td.ml-c{white-space:nowrap}
+  .ml{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--b);text-decoration:none;white-space:nowrap}
+  .ml:hover{background:var(--bb);border-color:var(--b)}
+  .ch.n_{background:var(--soft);color:var(--mut)}
+  .hold li{margin:0 0 7px 18px;font-size:12.8px}
+  .hold li span{color:var(--mut)}
+  .note{font-size:11.8px;color:var(--mut);line-height:1.65;margin-top:6px}
+  @media(max-width:520px){body{padding:16px 14px 34px}.unav{margin:-16px -14px 16px;padding:9px 14px}.stat{min-width:calc(50% - 4px)}.stat .v{font-size:21px}}
+</style>
+</head>
+<body>
+<!--UNAV--><header class="vbar"><div class="vbrand"><span class="vword">VDVIA</span><span class="vsub">Admin</span></div></header>
+<nav class="vside" aria-label="메뉴">
+<div class="vgh">팀</div>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>전략</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/product/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.6 17.8a1.6 1.6 0 0 0 1.4 2.4h10a1.6 1.6 0 0 0 1.4-2.4L13.5 8.7V3.5M8 14.5h8"/></svg>제품개발</a>
+<a href="https://lemonderma-perf-admin.pages.dev/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16M6.5 16l4-4.5 3 3 5-6M14.5 8.5h4v4"/></svg>제품성장</a>
+<a class="on" href="https://marcovdvia.github.io/vdvia-board-3f9k2x/sales/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg>해외영업</a>
+<a href="https://marcovdvia.github.io/vdvia-board-3f9k2x/ops/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5v-4h3v4"/></svg>경영지원</a>
+</nav><!--/UNAV-->
+  <h1>해외영업 · 총판 관리판</h1>
+  <div class="sub">2026-12-21 기준 · 핵심 총판을 골라 계약하고 출고량을 키우는 화면 · 빌드: build_dashboard.py</div>
+  <div class="chips"><div class="stat warn"><div class="k">콜드 발송 엔진</div><div class="v">홀드 34일째<small> 11/17~</small></div></div><div class="stat bad"><div class="k">누락 총판 <small>(목표 0)</small></div><div class="v">2<small> 곳</small></div></div><div class="stat"><div class="k">열린 지침</div><div class="v">14<small> 건</small></div></div><div class="stat bad"><div class="k">기한 경과</div><div class="v">2<small> 건</small></div></div></div><div class="ckp" id="cockpit"><div><div class="ck-h"><b>핵심 총판 5곳</b><span>누르면 바뀝니다</span></div><div class="ck-rail" style="--ck-n:5"><button type="button" class="ck-rk ck-b" data-ck="p0" aria-pressed="false"><span class="ck-rn">Huong Thuy Corp</span><span class="ck-rm"><span class="ch b_">베트남</span><span class="sk-st">2/5 계약</span></span><span class="ck-rm"><span class="sk-dots"><span class="ck-dot " title="선별 4/5"></span><span class="ck-dot b" title="계약 1/6"></span><span class="ck-dot " title="론칭 준비 0/5"></span><span class="ck-dot " title="첫 출고 0/5"></span><span class="ck-dot " title="볼륨 성장 0/5"></span></span></span><span class="ck-rc">열린 <b>2</b> · 기한 지남 <b class="late">0</b></span></button><button type="button" class="ck-rk ck-r on" data-ck="p1" aria-pressed="true"><span class="ck-rn">Emh outsourcing</span><span class="ck-rm"><span class="ch b_">몽골</span><span class="sk-st">5/5 볼륨 성장</span></span><span class="ck-rm"><span class="sk-dots"><span class="ck-dot " title="선별 4/5"></span><span class="ck-dot " title="계약 4/6"></span><span class="ck-dot " title="론칭 준비 3/5"></span><span class="ck-dot " title="첫 출고 3/5"></span><span class="ck-dot b" title="볼륨 성장 3/5"></span></span></span><span class="ck-rc">열린 <b>3</b> · 기한 지남 <b class="late">1</b></span></button><button type="button" class="ck-rk ck-b" data-ck="p2" aria-pressed="false"><span class="ck-rn">My Chemist International</span><span class="ck-rm"><span class="ch b_">스리랑카</span><span class="sk-st">2/5 계약</span></span><span class="ck-rm"><span class="sk-dots"><span class="ck-dot " title="선별 4/5"></span><span class="ck-dot b" title="계약 4/6"></span><span class="ck-dot " title="론칭 준비 0/5"></span><span class="ck-dot " title="첫 출고 0/5"></span><span class="ck-dot " title="볼륨 성장 0/5"></span></span></span><span class="ck-rc">열린 <b>3</b> · 기한 지남 <b class="late">0</b></span></button><button type="button" class="ck-rk ck-b" data-ck="p3" aria-pressed="false"><span class="ck-rn">idsMED Aesthetic Indonesia</span><span class="ck-rm"><span class="ch b_">인도네시아</span><span class="sk-st">2/5 계약</span></span><span class="ck-rm"><span class="sk-dots"><span class="ck-dot " title="선별 4/5"></span><span class="ck-dot b" title="계약 3/7"></span><span class="ck-dot " title="론칭 준비 0/5"></span><span class="ck-dot " title="첫 출고 0/5"></span><span class="ck-dot " title="볼륨 성장 0/5"></span></span></span><span class="ck-rc">열린 <b>3</b> · 기한 지남 <b class="late">0</b></span></button><button type="button" class="ck-rk ck-r" data-ck="p4" aria-pressed="false"><span class="ck-rn">IO Beauty</span><span class="ck-rm"><span class="ch b_">러시아</span><span class="sk-st">5/5 볼륨 성장</span></span><span class="ck-rm"><span class="sk-dots"><span class="ck-dot " title="선별 4/5"></span><span class="ck-dot " title="계약 3/5"></span><span class="ck-dot " title="론칭 준비 2/5"></span><span class="ck-dot " title="첫 출고 4/5"></span><span class="ck-dot b" title="볼륨 성장 2/5"></span></span></span><span class="ck-rc">열린 <b>3</b> · 기한 지남 <b class="late">1</b></span></button></div></div><div><div class="ck-h"><b>5단계 여정</b><span>선별 → 계약 → 론칭 준비 → 첫 출고 → 볼륨 성장</span></div><div class="ck-pn ck-mid" data-ck-pn="p0"><div class="ck-mh"><span class="nm">Huong Thuy Corp</span><span class="ch b_">베트남</span><span class="ch g_">확정</span></div><div class="ck-sub">현재 단계 2/5 계약 (1/6) · 이 단계 54일째</div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">선별</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 확인 필요: 제재·규제 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">계약</span><span class="ck-bar"><i style="width:17%"></i></span><span class="ck-pg">1/6</span><span class="ck-tv"><span class="ch b_">현재 단계</span></span></div><div class="ck-tw">조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span>기한 12/25</span></div><div class="ck-tw">분기 MOQ + 미달 시 독점 자동 해제 조항 합의<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tw">계약서 초안 송부 (표준 템플릿 v2)<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tw">서명본 회수<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tw">Drive 보관<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">론칭 준비</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">첫 출고</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">볼륨 성장</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div><div class="ck-tm"><b>출고 · 입금</b></div><div class="ck-tw">2026Q4 출고 <span class="sk-mut">출고 기록 없음</span></div></div></div><div class="ck-pn ck-mid ck-on" data-ck-pn="p1"><div class="ck-mh"><span class="nm">Emh outsourcing</span><span class="ch b_">몽골</span><span class="ch g_">확정</span></div><div class="ck-sub">현재 단계 5/5 볼륨 성장 (3/5) · 이 단계 98일째</div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">선별</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 확인 필요: 제재·규제 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">계약</span><span class="ck-bar"><i style="width:67%"></i></span><span class="ck-pg">4/6</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 2건</span> 확인 필요: 서명본 회수 · 확인 필요: Drive 보관</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">론칭 준비</span><span class="ck-bar"><i style="width:60%"></i></span><span class="ck-pg">3/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 2건</span> 확인 필요: 현지 등록·인증 책임자와 일정 확인 · 확인 필요: 마케팅 자료 팩 전달</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">첫 출고</span><span class="ck-bar"><i style="width:60%"></i></span><span class="ck-pg">3/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 2건</span> 불량·클레임 확인 · 확인 필요: 재주문예정일 기입</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">볼륨 성장</span><span class="ck-bar"><i style="width:60%"></i></span><span class="ck-pg">3/5</span><span class="ck-tv"><span class="ch b_">현재 단계</span></span></div><div class="ck-tw">지원 요청 처리<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span class="late">기한 12/6 경과</span></div><div class="ck-tw">확인 필요: 분기 리뷰<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tm"><b>출고 · 입금</b></div><div class="ck-tw">2026Q4 출고 <b>7,200개</b> <span class="sk-mut">목표 미지정</span></div><div class="ck-tw">출고 누계 <b>13,708개</b></div><div class="ck-tw">입금 <b>$62,600</b> <span class="sk-mut">/ 청구 $122,500</span></div><div class="ck-tw">미수 <b>$59,900 <small>≈ ₩80,399,953</small></b></div></div></div><div class="ck-pn ck-mid" data-ck-pn="p2"><div class="ck-mh"><span class="nm">My Chemist International / Derma Care</span><span class="ch b_">스리랑카</span><span class="ch g_">확정</span></div><div class="ck-sub">현재 단계 2/5 계약 (4/6) · 이 단계 53일째</div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">선별</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 제재·규제 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">계약</span><span class="ck-bar"><i style="width:67%"></i></span><span class="ck-pg">4/6</span><span class="ck-tv"><span class="ch b_">현재 단계</span></span></div><div class="ck-tw">서명본 회수<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span class="late">기한 없음 · Marco 지정 필요</span></div><div class="ck-tw">Drive 보관<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">론칭 준비</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">첫 출고</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">볼륨 성장</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div><div class="ck-tm"><b>출고 · 입금</b></div><div class="ck-tw">2026Q4 출고 <span class="sk-mut">출고 기록 없음</span></div></div></div><div class="ck-pn ck-mid" data-ck-pn="p3"><div class="ck-mh"><span class="nm">idsMED Aesthetic Indonesia</span><span class="ch b_">인도네시아</span><span class="ch g_">확정</span></div><div class="ck-sub">현재 단계 2/5 계약 (3/7) · 이 단계 31일째</div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">선별</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 확인 필요: 제재·규제 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">계약</span><span class="ck-bar"><i style="width:43%"></i></span><span class="ck-pg">3/7</span><span class="ck-tv"><span class="ch b_">현재 단계</span></span></div><div class="ck-tw">조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span class="late">기한 없음 · Marco 지정 필요</span></div><div class="ck-tw">분기 MOQ + 미달 시 독점 자동 해제 조항 합의<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tw">서명본 회수<span class="sk-mut"></span></div><div class="ck-tm"><span>기한 12/31</span></div><div class="ck-tw">Drive 보관<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">론칭 준비</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">첫 출고</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">볼륨 성장</span><span class="ck-bar"><i style="width:0%"></i></span><span class="ck-pg">0/5</span></div><div class="ck-tm"><b>출고 · 입금</b></div><div class="ck-tw">2026Q4 출고 <span class="sk-mut">출고 기록 없음</span></div></div></div><div class="ck-pn ck-mid" data-ck-pn="p4"><div class="ck-mh"><span class="nm">IO Beauty</span><span class="ch b_">러시아</span><span class="ch g_">확정</span></div><div class="ck-sub">현재 단계 5/5 볼륨 성장 (2/5) · 이 단계 78일째</div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">선별</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 확인 필요: 제재·규제 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">계약</span><span class="ck-bar"><i style="width:60%"></i></span><span class="ck-pg">3/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 2건</span> 확인 필요: 서명본 회수 · 확인 필요: Drive 보관</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">론칭 준비</span><span class="ck-bar"><i style="width:40%"></i></span><span class="ck-pg">2/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 3건</span> 확인 필요: 현지 등록·인증 책임자와 일정 확인 · 확인 필요: 마케팅 자료 팩 전달 · 확인 필요: 입금 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">첫 출고</span><span class="ck-bar"><i style="width:80%"></i></span><span class="ck-pg">4/5</span></div><div class="ck-tm"><span class="late">이전 단계 미완료 1건</span> 불량·클레임 확인</div></div><div class="ck-tr"><div class="ck-tl"><span class="ck-tn">볼륨 성장</span><span class="ck-bar"><i style="width:40%"></i></span><span class="ck-pg">2/5</span><span class="ck-tv"><span class="ch b_">현재 단계</span></span></div><div class="ck-tw">분기 물량 계획 수령<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span class="late">기한 12/9 경과</span></div><div class="ck-tw">확인 필요: 지원 요청 처리<span class="sk-mut"></span></div><div class="ck-tm"><span>앞 항목이 끝난 뒤</span></div><div class="ck-tw">분기 리뷰<span class="sk-mut"> · 우리 차례</span></div><div class="ck-tm"><span class="late">기한 12/9 경과</span></div><div class="ck-tm"><b>출고 · 입금</b></div><div class="ck-tw">2026Q4 출고 <b>200개</b> <span class="sk-mut">목표 미지정</span></div><div class="ck-tw">출고 누계 <b>300개</b></div><div class="ck-tw">입금 <b>$3,600</b> <span class="sk-mut">/ 청구 $6,000</span></div><div class="ck-tw">미수 <b>$0 <small>≈ ₩0</small></b></div></div></div></div><div><div class="ck-h"><b>이 총판에서 움직이는 일</b><span>지금 · 상대 차례 · 최근</span></div><div class="ck-pn ck-rt" data-ck-pn="p0"><div class="ck-gh">지금 할 일<span class="ch n_">2</span></div><div class="ck-gl"><div class="ck-it"><b>조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</b><div class="ck-tm" title="규칙 R1"><span class="ch b_">지금 할 일</span><span>기한 12/25</span></div></div><div class="ck-it"><b>이전 단계(선별) 미완료 1건 · 먼저 확인 필요: 제재·규제 확인</b><div class="ck-tm" title="규칙 R1"><span class="ch n_">이전 단계</span></div></div></div><div class="ck-gh">상대 차례</div><div class="ck-gl"><div class="ck-em">상대 차례로 기다리는 일이 없습니다</div></div><div class="ck-gh">최근 소통</div><div class="ck-gl"><div class="ck-it">마지막 회신 <b>5일 전</b><div class="ck-tm"><span class="mls"><span class="mlt">메일 · Gmail</span><a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a259ab2d186ecbf" title="Gmail 메일 (2026-12-09 받음)">Gmail 열기 · 12/09 받음</a></span></div></div></div></div><div class="ck-pn ck-rt ck-on" data-ck-pn="p1"><div class="ck-gh">지금 할 일<span class="ch n_">3</span></div><div class="ck-gl"><div class="ck-it od"><b>지원 요청 처리</b><div class="ck-tm" title="규칙 R1·R3"><span class="ch r_">기한 경과</span><span class="late">기한 12/6 · 15일 경과</span></div></div><div class="ck-it"><b>답장 필요 · 상대가 12/4에 보냄, 17일째</b><div class="ck-tm" title="규칙 R2"><span class="ch a_">답장 필요</span></div></div><div class="ck-it"><b>이전 단계(선별) 미완료 7건 · 먼저 확인 필요: 제재·규제 확인</b><div class="ck-tm" title="규칙 R1"><span class="ch n_">이전 단계</span></div></div></div><div class="ck-gh">상대 차례</div><div class="ck-gl"><div class="ck-em">상대 차례로 기다리는 일이 없습니다</div></div><div class="ck-gh">최근 소통</div><div class="ck-gl"><div class="ck-it">마지막 회신 <b>17일 전</b><div class="ck-tm"><span class="mls"><span class="mlt">메일 기록 없음</span></span></div></div></div></div><div class="ck-pn ck-rt" data-ck-pn="p2"><div class="ck-gh">지금 할 일<span class="ch n_">4</span></div><div class="ck-gl"><div class="ck-it"><b>답장 필요 · 상대가 12/14에 보냄, 7일째</b><div class="ck-tm" title="규칙 R2"><span class="ch a_">답장 필요</span></div></div><div class="ck-it"><b>서명본 회수</b><div class="ck-tm" title="규칙 R1"><span class="ch b_">지금 할 일</span><span class="late">기한 없음</span></div></div><div class="ck-it"><b>이전 단계(선별) 미완료 1건 · 먼저 제재·규제 확인</b><div class="ck-tm" title="규칙 R1"><span class="ch n_">이전 단계</span></div></div><div class="ck-it"><b>지금 할 일에 기한 없음: 서명본 회수</b><div class="ck-tm"><span class="ch r_">누락 경고</span></div></div></div><div class="ck-gh">상대 차례</div><div class="ck-gl"><div class="ck-em">상대 차례로 기다리는 일이 없습니다</div></div><div class="ck-gh">최근 소통</div><div class="ck-gl"><div class="ck-it">마지막 회신 <b>6일 전</b><div class="ck-tm"><span class="mls"><span class="mlt">메일 · 네이버웍스</span><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=10579" title="웍스 메일 (2026-12-14 받음)">웍스 메일 열기 · 12/14 받음</a></span></div></div></div></div><div class="ck-pn ck-rt" data-ck-pn="p3"><div class="ck-gh">지금 할 일<span class="ch n_">4</span></div><div class="ck-gl"><div class="ck-it"><b>답장 필요 · 상대가 12/14에 보냄, 7일째</b><div class="ck-tm" title="규칙 R2"><span class="ch a_">답장 필요</span></div></div><div class="ck-it"><b>조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</b><div class="ck-tm" title="규칙 R1"><span class="ch b_">지금 할 일</span><span class="late">기한 없음</span></div></div><div class="ck-it"><b>이전 단계(선별) 미완료 1건 · 먼저 확인 필요: 제재·규제 확인</b><div class="ck-tm" title="규칙 R1"><span class="ch n_">이전 단계</span></div></div><div class="ck-it"><b>지금 할 일에 기한 없음: 조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</b><div class="ck-tm"><span class="ch r_">누락 경고</span></div></div></div><div class="ck-gh">상대 차례</div><div class="ck-gl"><div class="ck-em">상대 차례로 기다리는 일이 없습니다</div></div><div class="ck-gh">최근 소통</div><div class="ck-gl"><div class="ck-it">마지막 회신 <b>3일 전</b><div class="ck-tm"><span class="mls"><span class="mlt">메일 · Gmail</span><a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a166e4a532ea5a5" title="Gmail 메일 (2026-12-14 받음)">Gmail 열기 · 12/14 받음</a></span></div></div></div></div><div class="ck-pn ck-rt" data-ck-pn="p4"><div class="ck-gh">지금 할 일<span class="ch n_">3</span></div><div class="ck-gl"><div class="ck-it od"><b>분기 물량 계획 수령</b><div class="ck-tm" title="규칙 R1·R3"><span class="ch r_">기한 경과</span><span class="late">기한 12/9 · 12일 경과</span></div></div><div class="ck-it"><b>답장 필요 · 상대가 12/3에 보냄, 18일째</b><div class="ck-tm" title="규칙 R2"><span class="ch a_">답장 필요</span></div></div><div class="ck-it"><b>이전 단계(선별) 미완료 7건 · 먼저 확인 필요: 제재·규제 확인</b><div class="ck-tm" title="규칙 R1"><span class="ch n_">이전 단계</span></div></div></div><div class="ck-gh">상대 차례</div><div class="ck-gl"><div class="ck-em">상대 차례로 기다리는 일이 없습니다</div></div><div class="ck-gh">최근 소통</div><div class="ck-gl"><div class="ck-it">마지막 회신 <b>18일 전</b><div class="ck-tm"><span class="mls"><span class="mlt">메일 기록 없음</span></span></div></div></div></div></div></div><script>
+document.querySelectorAll('.ckp').forEach(function(c){
+  c.addEventListener('click',function(e){
+    var b=e.target.closest('.ck-rk');
+    if(!b||!c.contains(b))return;
+    var k=b.getAttribute('data-ck');
+    c.querySelectorAll('.ck-rk').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    c.querySelectorAll('.ck-pn').forEach(function(p){p.classList.toggle('ck-on',p.getAttribute('data-ck-pn')===k);});
+  });
+});
+</script><h2>북극성</h2><div class="hero hero-amber">
+  <div class="hero-label">핵심 총판 분기 출고량 · 2026Q4</div>
+  <div class="hero-value">7,400개 </div>
+  <div class="hero-why">우리가 출고한 수량 기준입니다 (유상, FOC 제외). 분기 목표 수량은 아직 지정되지 않았습니다 (Marco 지정 필요).</div>
+</div><div class="ns3"><div class="card"><div class="lbl">계약 체결 총판</div><div class="big">0<small> / 핵심 5곳</small></div><div class="why">양측 서명본 보관까지 끝난 곳. 계약 단계 최장 체류 54일 (Huong Thuy Corp)</div></div><div class="card"><div class="lbl">핵심 총판</div><div class="big">5<small> / 상한 6곳</small></div><div class="why">등급은 Marco가 확정합니다. 아직 확정 전인 곳은 초벌 제안으로 센 값입니다.</div></div></div><div class="note">핵심 총판 입금 누계 <b>$66,200 <small>≈ ₩88,856,042</small></b> · 청구 $128,500 · 미수 $59,900 <small>(청구는 취소 건 제외, 입금은 송금 전표·확인일 포함, 미수는 보낸 물량만 셉니다. 정의와 근거는 memory/shipment_log.json)</small> · 환율 ₩1,342/$</div><details class="fold"><summary>오늘 할 일 전체 · 9건</summary><p class="lead">기한 경과 → 답장 필요 → 재주문 → 지금 할 일 순서입니다. 화면이 알려 주는 것까지이고, 메일·메시지는 자동으로 나가지 않습니다.</p>
+<div class="list"><div class="item od"><div class="no">1</div><div class="main"><div class="who">Emh outsourcing</div><div class="what">지원 요청 처리</div><div class="meta"><span title="규칙 R1·R3"><span class="ch r_">기한 경과</span></span><span class="due late">기한 12/6 · 15일 경과</span></div></div></div><div class="item od"><div class="no">2</div><div class="main"><div class="who">IO Beauty</div><div class="what">분기 물량 계획 수령</div><div class="meta"><span title="규칙 R1·R3"><span class="ch r_">기한 경과</span></span><span class="due late">기한 12/9 · 12일 경과</span></div></div></div><div class="item"><div class="no">3</div><div class="main"><div class="who">Emh outsourcing</div><div class="what">답장 필요 · 상대가 12/4에 보냄, 17일째</div><div class="meta"><span title="규칙 R2"><span class="ch a_">답장 필요</span></span></div></div></div><div class="item"><div class="no">4</div><div class="main"><div class="who">IO Beauty</div><div class="what">답장 필요 · 상대가 12/3에 보냄, 18일째</div><div class="meta"><span title="규칙 R2"><span class="ch a_">답장 필요</span></span></div></div></div><div class="item"><div class="no">5</div><div class="main"><div class="who">My Chemist International / Derma Care</div><div class="what">답장 필요 · 상대가 12/14에 보냄, 7일째</div><div class="meta"><span title="규칙 R2"><span class="ch a_">답장 필요</span></span></div></div></div><div class="item"><div class="no">6</div><div class="main"><div class="who">idsMED Aesthetic Indonesia</div><div class="what">답장 필요 · 상대가 12/14에 보냄, 7일째</div><div class="meta"><span title="규칙 R2"><span class="ch a_">답장 필요</span></span></div></div></div><div class="item"><div class="no">7</div><div class="main"><div class="who">Huong Thuy Corp</div><div class="what">조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</div><div class="meta"><span title="규칙 R1"><span class="ch b_">지금 할 일</span></span><span class="due">기한 12/25</span></div></div></div><div class="item"><div class="no">8</div><div class="main"><div class="who">My Chemist International / Derma Care</div><div class="what">서명본 회수</div><div class="meta"><span title="규칙 R1"><span class="ch b_">지금 할 일</span></span><span class="due none">기한 없음</span></div></div></div><div class="item"><div class="no">9</div><div class="main"><div class="who">idsMED Aesthetic Indonesia</div><div class="what">조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</div><div class="meta"><span title="규칙 R1"><span class="ch b_">지금 할 일</span></span><span class="due none">기한 없음</span></div></div></div></div>
+<div class="box miss"><b>누락 2곳 — 기한이 비었거나 소통이 끊긴 핵심 총판</b><ul><li><b style="display:inline">My Chemist International / Derma Care</b> · 지금 할 일에 기한 없음: 서명본 회수</li><li><b style="display:inline">idsMED Aesthetic Indonesia</b> · 지금 할 일에 기한 없음: 조건 4가지 합의 (독점 범위와 기간 · 최소 물량 · 결제 조건 · 판매가 정책)</li></ul></div>
+<details class="fold"><summary>이전 단계에 안 끝난 항목 5곳</summary><div class="list"><div class="item"><div class="no">1</div><div class="main"><div class="who">Emh outsourcing</div><div class="what">이전 단계(선별) 미완료 7건 · 먼저 확인 필요: 제재·규제 확인</div><div class="meta"><span title="규칙 R1"><span class="ch n_">이전 단계</span></span></div></div></div><div class="item"><div class="no">2</div><div class="main"><div class="who">Huong Thuy Corp</div><div class="what">이전 단계(선별) 미완료 1건 · 먼저 확인 필요: 제재·규제 확인</div><div class="meta"><span title="규칙 R1"><span class="ch n_">이전 단계</span></span></div></div></div><div class="item"><div class="no">3</div><div class="main"><div class="who">IO Beauty</div><div class="what">이전 단계(선별) 미완료 7건 · 먼저 확인 필요: 제재·규제 확인</div><div class="meta"><span title="규칙 R1"><span class="ch n_">이전 단계</span></span></div></div></div><div class="item"><div class="no">4</div><div class="main"><div class="who">My Chemist International / Derma Care</div><div class="what">이전 단계(선별) 미완료 1건 · 먼저 제재·규제 확인</div><div class="meta"><span title="규칙 R1"><span class="ch n_">이전 단계</span></span></div></div></div><div class="item"><div class="no">5</div><div class="main"><div class="who">idsMED Aesthetic Indonesia</div><div class="what">이전 단계(선별) 미완료 1건 · 먼저 확인 필요: 제재·규제 확인</div><div class="meta"><span title="규칙 R1"><span class="ch n_">이전 단계</span></span></div></div></div></div></details></details><h2>후보 <span class="cnt">11곳</span></h2>
+<p class="lead">다음 분기에 다시 평가합니다. 점수는 기준표 5항목(0~3점) 초벌이고, 부족한 항목이 보이면 거기서 올릴 수 있는 곳입니다.</p>
+<div class="tbl"><table><thead><tr><th>#</th><th>총판</th><th>나라</th><th>점수 /15</th><th>부족한 항목 (1점 이하)</th><th>마지막 회신<br>(상대→우리)</th><th>마지막 발송<br>(우리→상대)</th><th>메일</th></tr></thead><tbody><tr><td class="num">1</td><td class="nm">Al Muftah Centre</td><td>카타르</td><td class="num"><span class="sc">9<i><b style="width:60%"></b></i></span></td><td><span class="low">시장 · 결제·약정</span></td><td class="num">77일 전</td><td class="num">14일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a10a56b873122c5" title="Gmail 메일 (2026-10-05 받음)">Gmail 10/05</a></td></tr><tr><td class="num">2</td><td class="nm">Nappi ja Tippa Oy (Button and Drop)</td><td>핀란드</td><td class="num"><span class="sc">9<i><b style="width:60%"></b></i></span></td><td><span class="low">시장 · 유통력</span></td><td class="num">56일 전</td><td class="num">58일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=8330" title="웍스 메일 (2026-10-26 받음)">웍스 10/26</a></td></tr><tr><td class="num">3</td><td class="nm">Super Cosmetics Ltd</td><td>케냐</td><td class="num"><span class="sc">9<i><b style="width:60%"></b></i></span></td><td><span class="low">시장 · 결제·약정</span></td><td class="num">39일 전</td><td class="num">14일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=9521" title="웍스 메일 (2026-11-12 받음)">웍스 11/12</a></td></tr><tr><td class="num">4</td><td class="nm">Blissim</td><td>프랑스</td><td class="num"><span class="sc">8<i><b style="width:53%"></b></i></span></td><td><span class="low">시장 · 결제·약정</span></td><td class="num">32일 전</td><td class="num">14일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=9946" title="웍스 메일 (2026-11-19 받음)">웍스 11/19</a></td></tr><tr><td class="num">5</td><td class="nm">Evolution Cosmetic</td><td>남아공</td><td class="num"><span class="sc">8<i><b style="width:53%"></b></i></span></td><td><span class="low">시장 · 결제·약정</span></td><td class="num">3일 전</td><td class="num">11일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=10464" title="웍스 메일 (2026-12-09 받음)">웍스 12/09</a></td></tr><tr><td class="num">6</td><td class="nm">GCC Bazaar FZE</td><td>UAE</td><td class="num"><span class="sc">8<i><b style="width:53%"></b></i></span></td><td><span class="low">채널 · 유통력</span></td><td class="num">41일 전</td><td class="num">43일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=8901" title="웍스 메일 (2026-11-04 받음)">웍스 11/04</a></td></tr><tr><td class="num">7</td><td class="nm">Mersaco</td><td>레바논</td><td class="num"><span class="sc">7<i><b style="width:47%"></b></i></span></td><td><span class="low">시장 · 유통력 · 결제·약정</span></td><td class="num">11일 전</td><td class="num">7일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=10433" title="웍스 메일 (2026-12-08 받음)">웍스 12/08</a> <a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a25961a99deff41" title="Gmail 메일 (2026-12-09 받음)">Gmail 12/09</a></td></tr><tr><td class="num">8</td><td class="nm">ProSalón (Prosalon Distribuciones)</td><td>콜롬비아</td><td class="num"><span class="sc">7<i><b style="width:47%"></b></i></span></td><td><span class="low">시장 · 유통력 · 결제·약정</span></td><td class="num">45일 전</td><td class="num">45일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=9061" title="웍스 메일 (2026-11-06 받음)">웍스 11/06</a></td></tr><tr><td class="num">9</td><td class="nm">Sriwijaya Capital</td><td>싱가포르</td><td class="num"><span class="sc">7<i><b style="width:47%"></b></i></span></td><td><span class="low">시장 · 채널 · 결제·약정</span></td><td class="num">39일 전</td><td class="num">40일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a1ce1ecea9c9b3b" title="Gmail 메일 (2026-11-12 받음)">Gmail 11/12</a> <a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=9409" title="웍스 메일 (2026-11-11 받음)">웍스 11/11</a></td></tr><tr><td class="num">10</td><td class="nm">Primavera Andorrana s.r.o.</td><td>체코</td><td class="num"><span class="sc">6<i><b style="width:40%"></b></i></span></td><td><span class="low">시장 · 유통력 · 결제·약정</span></td><td class="num">38일 전</td><td class="num">45일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.worksmobile.com/read/popup?nMailId=9543" title="웍스 메일 (2026-11-13 받음)">웍스 11/13</a></td></tr><tr><td class="num">11</td><td class="nm">SSIZ International</td><td>인도</td><td class="num"><span class="sc">6<i><b style="width:40%"></b></i></span></td><td><span class="low">시장 · 실행의지 · 결제·약정</span></td><td class="num">99일 전</td><td class="num">99일 전</td><td class="ml-c"><a class="ml" target="_blank" rel="noopener" href="https://mail.google.com/a/vdvia.com/#all/1a09aebf7d33aa94" title="Gmail 메일 (2026-09-13 보냄)">Gmail 09/13</a></td></tr></tbody></table></div><h2>보류</h2><details class="fold"><summary>보류 26곳 펼치기</summary><ul class="hold"><li><b>Blue Salon / AbuIssa Holding (AIMD)</b> <span>· 카타르 · Marco 확정 보류: 12/3 거절로 종료</span></li><li><b>Creative Beauty Source</b> <span>· UAE · 화면에서 숨김 처리된 거래선 (Marco 정리)</span></li><li><b>Orion Inmotion</b> <span>· 스리랑카 · 화면에서 숨김 처리된 거래선 (Marco 정리)</span></li><li><b>Gabona sp. z o.o.</b> <span>· 폴란드 · Marco 확정 보류: 8/13 보류 회신 후 대화 멈춤. 재접촉은 CPNP 번호 발급 시</span></li><li><b>LIFE Pharmacy</b> <span>· UAE · 화면에서 숨김 처리된 거래선 (Marco 정리)</span></li><li><b>Lotana Group</b> <span>· 폴란드 · Marco 확정 보류: 9/2 이후 97일 무회신. Marco 12/7 보류 지시</span></li><li><b>MissPalettable</b> <span>· UAE · 화면에서 숨김 처리된 거래선 (Marco 정리)</span></li><li><b>Skin Zephyr</b> <span>· 미국 · 미국 콜드 금지(2026-06-15 폐기)</span></li><li><b>Stayve UK</b> <span>· 영국 · Marco 확정 보류: 10/25 답변 후 43일 무회신, 영세 리셀러. Marco 12/7 보류 지시</span></li><li><b>대만 총판 후보 (사명 미기입)</b> <span>· 대만 · Marco 확정 보류: WhatsApp(종우형 경유) 소통 중. Marco 12/7 보류 지시</span></li><li><b>Dermafirm USA</b> <span>· 미국 · 미국 콜드 금지(2026-06-15 폐기)</span></li><li><b>Superberry Pte Ltd</b> <span>· 싱가포르 · 화면에서 숨김 처리된 거래선 (Marco 정리)</span></li><li><b>Biocaribe SRL</b> <span>· 도미니카공화국 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Liwela GmbH</b> <span>· 독일 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>MY Lab Africa</b> <span>· 나이지리아 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Machla Prime (Noufal)</b> <span>· 카타르 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Orien Trade Group</b> <span>· 노르딕 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Soel AS</b> <span>· 노르웨이 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Transmeri (Oy Transmeri Ab)</b> <span>· 핀란드 · 점수 5/15 · 후보 기준(6점) 미달</span></li><li><b>Amazon 인도팀 (아마존 코리아 NSR)</b> <span>· 인도 · 점수 4/15 · 유통사가 아님(채널 파트너·클리닉 등)</span></li><li><b>Casa de Ella</b> <span>· 멕시코 · 점수 4/15 · 후보 기준(6점) 미달</span></li><li><b>중화권 유통사(사명 확인중)</b> <span>· 중국·중화권 · 점수 4/15 · 후보 기준(6점) 미달</span></li><li><b>(주)태안무역</b> <span>· 중국·중화권 · 점수 3/15 · 후보 기준(6점) 미달</span></li><li><b>Seoul Skin Labs</b> <span>· 인도 · 점수 3/15 · 유통사가 아님(채널 파트너·클리닉 등)</span></li><li><b>Connoii</b> <span>· 이탈리아 · 점수 1/15 · 후보 기준(6점) 미달</span></li><li><b>BHAB (Youliya Turdakova)</b> <span>· 러시아 · 점수 0/15 · 러시아 부분 제재국 — 자동 보류 아님, Marco 확인 필요; 유통사가 아님(채널 파트너·클리닉 등)</span></li></ul></details><div class="note">등급 대상에서 뺀 곳 5곳: UAE (직영 시장) · 사우디 (직영 시장) · Beauteers LLC (과거 거래선) · LJ International (과거 거래선) · Rose-Beautrium (과거 거래선)</div><h2>참고</h2><details class="fold"><summary>시장 Tier·인증</summary>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>시장</th><th>Tier</th><th>인증</th><th>진입</th><th>메시지 angle</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">미국</td><td><span class="ch g_">A</span></td><td>FDA ✓</td><td class="dt">즉시</td><td class="dt">FDA·clean·vegan · Amazon US 직영</td></tr>
+        <tr><td class="nm">태국</td><td><span class="ch g_">A</span></td><td>FDA TH ✓</td><td class="dt">즉시</td><td class="dt">동남아 K-beauty·derma 강세</td></tr>
+        <tr><td class="nm">러시아·CIS</td><td><span class="ch b_">B</span></td><td>약함</td><td class="dt">빠름</td><td class="dt">IO Beauty·Gold Apple 사례 · vegan derma 공백</td></tr>
+        <tr><td class="nm">몽골</td><td><span class="ch b_">B</span></td><td>약함</td><td class="dt">빠름</td><td class="dt">TES referral · 리테일 직공급</td></tr>
+        <tr><td class="nm">MENA (UAE·사우디)</td><td><span class="ch g_">A</span></td><td>Dubai Municipality ✓ · SFDA ✓</td><td class="dt">즉시</td><td class="dt">halal-친화 vegan·sensitive + 인증 기보유</td></tr>
+        <tr><td class="nm">호주</td><td><span class="ch b_">B</span></td><td>AICIS 확인</td><td class="dt">빠름</td><td class="dt">클리닉·약국 더마 신뢰</td></tr>
+        <tr><td class="nm">동남아 (베·필·인니·말)</td><td><span class="ch b_">B</span></td><td>약함</td><td class="dt">빠름</td><td class="dt">K-beauty 강세</td></tr>
+        <tr><td class="nm">동유럽 (헝·루·불)</td><td><span class="ch b_">B</span></td><td>없음</td><td class="dt">빠름</td><td class="dt">가격 fit·clean beauty 가속</td></tr>
+        <tr><td class="nm">LATAM (멕·칠·콜·페)</td><td><span class="ch b_">B</span></td><td>약함</td><td class="dt">빠름</td><td class="dt">보급형 K-beauty 수요</td></tr>
+        <tr class="off"><td class="nm">영·일·브</td><td><span class="ch a_">C</span></td><td>mid</td><td class="dt">추후</td><td class="dt">인증 비용·시간</td></tr>
+        <tr class="off"><td class="nm">EU·폴·체·중국</td><td><span class="ch r_">D</span></td><td>과대</td><td class="dt">보류</td><td class="dt">CPNP/NMPA·ROI 의문</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+  <div class="foot">체계: partner_journey.json(등급·체크리스트) · shipment_log.json(출고·입금) → partner_guidance.py → 이 화면. 등급 확정과 체크리스트 완료 표시는 Marco가 말하면 Claude가 기록합니다. 지침은 화면 표시일 뿐 메일·메시지를 자동으로 보내지 않습니다. 데이터 풀 지도: <a class="full" href="../README.md">40_sales/README.md</a> · <a class="full" href="knowledge/partner-journey-checklist.md">체크리스트 정의</a></div>
+</body>
+</html>
